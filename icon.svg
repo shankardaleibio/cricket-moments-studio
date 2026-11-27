@@ -1,0 +1,123 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#123b2c"/>
+      <stop offset="100%" stop-color="#061711"/>
+    </linearGradient>
+
+    <linearGradient id="bat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe8a3"/>
+      <stop offset="100%" stop-color="#d99b36"/>
+    </linearGradient>
+
+    <radialGradient id="ball" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ff7777"/>
+      <stop offset="100%" stop-color="#b91c35"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- Decorative cricket field -->
+  <circle
+    cx="256"
+    cy="256"
+    r="188"
+    fill="none"
+    stroke="#8bcf91"
+    stroke-width="5"
+    opacity=".18"
+  />
+
+  <circle
+    cx="256"
+    cy="256"
+    r="145"
+    fill="none"
+    stroke="#8bcf91"
+    stroke-width="3"
+    stroke-dasharray="12 16"
+    opacity=".2"
+  />
+
+  <!-- Cricket bat -->
+  <g transform="rotate(-35 256 256)">
+    <rect
+      x="226"
+      y="112"
+      width="60"
+      height="115"
+      rx="18"
+      fill="#e8c47a"
+    />
+
+    <rect
+      x="218"
+      y="205"
+      width="76"
+      height="205"
+      rx="24"
+      fill="url(#bat)"
+      stroke="#fff0c5"
+      stroke-width="5"
+    />
+
+    <path
+      d="M235 225 V385"
+      stroke="#fff2cc"
+      stroke-width="7"
+      stroke-linecap="round"
+      opacity=".45"
+    />
+
+    <rect
+      x="226"
+      y="120"
+      width="60"
+      height="24"
+      rx="8"
+      fill="#f8f5e8"
+    />
+
+    <path
+      d="M226 153 H286 M226 166 H286"
+      stroke="#b17a29"
+      stroke-width="5"
+      opacity=".6"
+    />
+  </g>
+
+  <!-- Cricket ball -->
+  <circle
+    cx="344"
+    cy="337"
+    r="67"
+    fill="url(#ball)"
+    stroke="#ffb0b0"
+    stroke-width="5"
+  />
+
+  <path
+    d="M315 283 C350 310 365 365 357 391"
+    fill="none"
+    stroke="#fff0f0"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+
+  <path
+    d="M326 291 l-10 12 M340 305 l-11 12 M352 322 l-11 12 M361 341 l-11 12 M365 360 l-10 12"
+    fill="none"
+    stroke="#fff0f0"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+
+  <!-- Small star accent -->
+  <path
+    d="M145 118 L154 142 L178 151 L154 160 L145 184 L136 160 L112 151 L136 142 Z"
+    fill="#f6d77b"
+  />
+</svg>
