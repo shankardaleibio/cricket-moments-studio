@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Cricket Moments Studio">
+  <defs>
+    <radialGradient id="stadiumBg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#143d2b" />
+      <stop offset="55%" stop-color="#0a1f16" />
+      <stop offset="100%" stop-color="#050d09" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="ballGrad" x1="30%" y1="25%" x2="80%" y2="85%">
+      <stop offset="0%" stop-color="#ef4444" />
+      <stop offset="60%" stop-color="#b91c1c" />
+      <stop offset="100%" stop-color="#7f1d1d" />
+    </linearGradient>
+  </defs>
+
+  <!-- App Icon Rounded Background -->
+  <rect width="512" height="512" rx="112" fill="url(#stadiumBg)" />
+  <rect x="18" y="18" width="476" height="476" rx="98" fill="none" stroke="url(#goldGrad)" stroke-opacity="0.35" stroke-width="4" />
+
+  <!-- Subtle Pitch Circle -->
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#10b981" stroke-opacity="0.18" stroke-width="3" stroke-dasharray="10 10" />
+
+  <!-- Three Cricket Stumps -->
+  <g fill="url(#goldGrad)">
+    <rect x="196" y="148" width="20" height="216" rx="10" />
+    <rect x="246" y="148" width="20" height="216" rx="10" />
+    <rect x="296" y="148" width="20" height="216" rx="10" />
+    <!-- Bails -->
+    <rect x="194" y="132" width="56" height="14" rx="7" />
+    <rect x="262" y="132" width="56" height="14" rx="7" />
+  </g>
+
+  <!-- Diagonal Cricket Bat Silhouette -->
+  <g transform="translate(256 270) rotate(-38)">
+    <rect x="-18" y="-175" width="36" height="68" rx="8" fill="#e2e8f0" />
+    <rect x="-10" y="-112" width="20" height="32" rx="4" fill="#94a3b8" />
+    <rect x="-32" y="-82" width="64" height="186" rx="16" fill="url(#emeraldGrad)" stroke="#ecfdf5" stroke-width="4" />
+    <line x1="0" y1="-72" x2="0" y2="92" stroke="#ecfdf5" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Cricket Ball with Seam -->
+  <g transform="translate(342 332)">
+    <circle cx="0" cy="0" r="54" fill="url(#ballGrad)" stroke="#fef2f2" stroke-width="3" />
+    <path d="M -32 -38 Q 0 0 -32 38" fill="none" stroke="#fde68a" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round" />
+    <path d="M -20 -44 Q 12 0 -20 44" fill="none" stroke="#fde68a" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round" />
+  </g>
+</svg>

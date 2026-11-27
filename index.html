@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1912" />
+  <meta name="description" content="Cricket Moments Studio — Professional Cricket Scorecard, Ball-by-Ball Scorer & Broadcast Poster Studio PWA." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Cricket Moments Studio — Pro Scorer &amp; Poster Studio</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="stadium-backdrop" aria-hidden="true">
+    <div class="floodlight floodlight-left"></div>
+    <div class="floodlight floodlight-right"></div>
+    <div class="pitch-grid"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar glass-panel">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="32" height="32">
+            <rect width="64" height="64" rx="16" fill="#0d291d" stroke="#f59e0b" stroke-width="2" />
+            <rect x="22" y="16" width="4" height="30" rx="2" fill="#fbbf24" />
+            <rect x="30" y="16" width="4" height="30" rx="2" fill="#fbbf24" />
+            <rect x="38" y="16" width="4" height="30" rx="2" fill="#fbbf24" />
+            <rect x="21" y="12" width="10" height="3" rx="1.5" fill="#fde68a" />
+            <rect x="33" y="12" width="10" height="3" rx="1.5" fill="#fde68a" />
+            <circle cx="44" cy="42" r="8" fill="#dc2626" stroke="#fff" stroke-width="1.5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Cricket Moments Studio</h1>
+          <p class="brand-subtitle" id="headerMatchSubtitle">Pro Scorer &amp; Broadcast Poster Studio</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="status-pill status-idle" id="headerStatusPill">
+          <span class="pulse-dot"></span>
+          <span id="headerStatusText">Ready</span>
+        </span>
+        <button type="button" class="btn btn-ghost btn-icon" id="installPwaBtn" title="Install App / PWA Guide" aria-label="Install App">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="hide-sm">Install</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-icon" id="themeToggleBtn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+          <svg id="themeIconSun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <button type="button" class="btn btn-gold btn-sm" id="quickNewMatchBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span>New Match</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-layout">
+      <!-- Desktop Sidebar Navigation -->
+      <aside class="side-nav glass-panel" aria-label="Primary Navigation">
+        <nav class="nav-list">
+          <button type="button" class="nav-item active" data-tab="live">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="10 8 16 12 10 16 10 8" />
+            </svg>
+            <span>Live Scorer</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="scorecard">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+            <span>Scorecard</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="studio">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            <span>Moments Studio</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="setup">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span>Match Setup</span>
+          </button>
+          <button type="button" class="nav-item" data-tab="history">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+            </svg>
+            <span>History &amp; Backup</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="offline-badge" id="offlineStatusBadge">
+            <span class="dot-online"></span>
+            <span>Offline Ready (IndexedDB)</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <!-- TAB 1: LIVE SCORER -->
+        <section class="tab-panel active" id="tab-live" aria-label="Live Scorer">
+          <div id="liveEmptyState" class="glass-panel empty-state-card">
+            <div class="empty-icon">
+              <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#10b981" stroke-width="2.5">
+                <circle cx="32" cy="32" r="26" stroke-opacity="0.35" />
+                <path d="M22 18v28M32 18v28M42 18v28" stroke="#fbbf24" stroke-linecap="round" />
+                <path d="M20 14h10M34 14h10" stroke="#fbbf24" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h2>No Active Match</h2>
+            <p>Set up a new cricket match with custom teams, overs, and playing XI, or load a saved match from History.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-primary" id="emptyStartMatchBtn">Create New Match</button>
+              <button type="button" class="btn btn-secondary" id="emptyLoadDemoBtn">Load Quick Demo Match</button>
+            </div>
+          </div>
+
+          <div id="liveMatchWorkspace" class="live-grid" hidden>
+            <!-- Left / Main Column -->
+            <div class="live-primary-col">
+              <!-- Scoreboard Hero Banner -->
+              <article class="glass-panel score-hero">
+                <div class="score-hero-top">
+                  <div>
+                    <span class="match-format-badge" id="liveFormatBadge">T20</span>
+                    <span class="match-venue-text" id="liveVenueText">Stadium</span>
+                  </div>
+                  <div class="match-controls-row">
+                    <button type="button" class="btn btn-xs btn-secondary" id="pauseResumeBtn">Pause</button>
+                    <button type="button" class="btn btn-xs btn-danger-outline" id="finishMatchBtn">Finish</button>
+                  </div>
+                </div>
+
+                <div class="score-teams-header">
+                  <div class="batting-team-info">
+                    <div class="team-avatar" id="liveBattingLogoWrap">
+                      <span id="liveBattingInitials">TA</span>
+                    </div>
+                    <div>
+                      <h2 class="batting-team-name" id="liveBattingTeamName">Team A</h2>
+                      <p class="toss-note" id="liveInningsLabel">1st Innings</p>
+                    </div>
+                  </div>
+                  <div class="main-score-readout">
+                    <div class="score-big" id="liveScoreBig">0/0</div>
+                    <div class="overs-big" id="liveOversBig">0.0 / 20 ov</div>
+                  </div>
+                </div>
+
+                <div class="rates-strip">
+                  <div class="rate-chip">
+                    <span class="rate-label">CRR</span>
+                    <span class="rate-val" id="liveCrr">0.00</span>
+                  </div>
+                  <div class="rate-chip" id="liveTargetChip" hidden>
+                    <span class="rate-label">Target</span>
+                    <span class="rate-val" id="liveTargetVal">0</span>
+                  </div>
+                  <div class="rate-chip" id="liveRrrChip" hidden>
+                    <span class="rate-label">RRR</span>
+                    <span class="rate-val" id="liveRrrVal">0.00</span>
+                  </div>
+                  <div class="rate-chip">
+                    <span class="rate-label">Partnership</span>
+                    <span class="rate-val" id="livePartnership">0 (0)</span>
+                  </div>
+                  <div class="rate-chip">
+                    <span class="rate-label">Extras</span>
+                    <span class="rate-val" id="liveExtrasTotal">0</span>
+                  </div>
+                </div>
+
+                <div class="chase-banner" id="liveChaseBanner" hidden>
+                  <span id="liveChaseText">Need 0 runs from 0 balls</span>
+                </div>
+                <div class="result-banner" id="liveResultBanner" hidden>
+                  <strong id="liveResultText">Match Completed</strong>
+                  <button type="button" class="btn btn-gold btn-xs" id="createWinnerPosterBtn">Create Winner Poster</button>
+                </div>
+              </article>
+
+              <!-- Active Batters & Bowler -->
+              <div class="players-live-grid">
+                <article class="glass-panel player-card">
+                  <div class="card-header-row">
+                    <h3>Batters</h3>
+                    <button type="button" class="btn btn-xs btn-ghost" id="swapStrikeBtn" title="Swap Strike">
+                      ⇄ Swap Strike
+                    </button>
+                  </div>
+                  <div class="mini-table-wrap">
+                    <table class="compact-table">
+                      <thead>
+                        <tr>
+                          <th>Batter</th>
+                          <th>R</th>
+                          <th>B</th>
+                          <th>4s</th>
+                          <th>6s</th>
+                          <th>SR</th>
+                        </tr>
+                      </thead>
+                      <tbody id="liveBattersBody"></tbody>
+                    </table>
+                  </div>
+                </article>
+
+                <article class="glass-panel player-card">
+                  <div class="card-header-row">
+                    <h3>Current Bowler</h3>
+                    <button type="button" class="btn btn-xs btn-ghost" id="changeBowlerBtn">Change Bowler</button>
+                  </div>
+                  <div class="mini-table-wrap">
+                    <table class="compact-table">
+                      <thead>
+                        <tr>
+                          <th>Bowler</th>
+                          <th>O</th>
+                          <th>M</th>
+                          <th>R</th>
+                          <th>W</th>
+                          <th>ECON</th>
+                        </tr>
+                      </thead>
+                      <tbody id="liveBowlerBody"></tbody>
+                    </table>
+                  </div>
+                  <div class="this-over-row">
+                    <span class="this-over-label">This Over:</span>
+                    <div class="ball-bubbles" id="thisOverBubbles"></div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Ball-by-Ball Scoring Pad -->
+              <article class="glass-panel scoring-pad" id="scoringPadCard">
+                <div class="card-header-row">
+                  <h3>Ball-by-Ball Scoring</h3>
+                  <div class="pad-utility-btns">
+                    <button type="button" class="btn btn-xs btn-secondary" id="undoBallBtn">↶ Undo</button>
+                    <button type="button" class="btn btn-xs btn-gold" id="declareInningsBtn" hidden>End Innings</button>
+                  </div>
+                </div>
+
+                <div class="runs-grid">
+                  <button type="button" class="score-btn run-dot" data-run="0">0<span>Dot</span></button>
+                  <button type="button" class="score-btn" data-run="1">1</button>
+                  <button type="button" class="score-btn" data-run="2">2</button>
+                  <button type="button" class="score-btn" data-run="3">3</button>
+                  <button type="button" class="score-btn run-four" data-run="4">4<span>FOUR</span></button>
+                  <button type="button" class="score-btn" data-run="5">5</button>
+                  <button type="button" class="score-btn run-six" data-run="6">6<span>SIX</span></button>
+                </div>
+
+                <div class="extras-wicket-grid">
+                  <button type="button" class="action-btn extra-btn" data-extra="WD">Wide (WD)</button>
+                  <button type="button" class="action-btn extra-btn" data-extra="NB">No-Ball (NB)</button>
+                  <button type="button" class="action-btn extra-btn" data-extra="B">Bye (B)</button>
+                  <button type="button" class="action-btn extra-btn" data-extra="LB">Leg-Bye (LB)</button>
+                  <button type="button" class="action-btn wicket-btn" id="openWicketModalBtn">WICKET / OUT</button>
+                </div>
+
+                <div class="quick-moment-strip">
+                  <span>Instant Studio Moment:</span>
+                  <button type="button" class="btn btn-xs btn-ghost moment-shortcut" data-template="SIX">SIX Poster</button>
+                  <button type="button" class="btn btn-xs btn-ghost moment-shortcut" data-template="FOUR">FOUR Poster</button>
+                  <button type="button" class="btn btn-xs btn-ghost moment-shortcut" data-template="WICKET">WICKET Poster</button>
+                </div>
+              </article>
+            </div>
+
+            <!-- Right Desktop Column: Live Commentary & Fall of Wickets -->
+            <aside class="live-side-col">
+              <article class="glass-panel">
+                <div class="card-header-row">
+                  <h3>Recent Commentary</h3>
+                  <button type="button" class="btn btn-xs btn-ghost" id="viewFullScorecardBtn">Full Scorecard →</button>
+                </div>
+                <div class="commentary-feed" id="liveCommentaryFeed">
+                  <p class="muted-text">Deliveries will appear here ball by ball.</p>
+                </div>
+              </article>
+
+              <article class="glass-panel">
+                <h3>Fall of Wickets</h3>
+                <div class="fow-chips" id="liveFowChips">
+                  <p class="muted-text">No wickets fallen yet.</p>
+                </div>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <!-- TAB 2: PROFESSIONAL SCORECARD -->
+        <section class="tab-panel" id="tab-scorecard" aria-label="Full Scorecard">
+          <div id="scorecardEmptyState" class="glass-panel empty-state-card">
+            <h2>No Scorecard Available</h2>
+            <p>Start a match or open one from History to view full batting, bowling, partnerships, and ball-by-ball commentary.</p>
+          </div>
+
+          <div id="scorecardContent" hidden>
+            <div class="glass-panel scorecard-toolbar no-print">
+              <div class="innings-tabs" id="scorecardInningsTabs">
+                <button type="button" class="inn-tab active" data-innings="0">1st Innings</button>
+                <button type="button" class="inn-tab" data-innings="1">2nd Innings</button>
+              </div>
+              <div class="scorecard-export-actions">
+                <button type="button" class="btn btn-sm btn-secondary" id="printScorecardBtn">Print</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="downloadScorecardBtn">Download TXT</button>
+                <button type="button" class="btn btn-sm btn-primary" id="shareScorecardBtn">Share</button>
+              </div>
+            </div>
+
+            <article class="glass-panel scorecard-sheet" id="printableScorecard">
+              <header class="sc-header">
+                <div>
+                  <h2 id="scMatchTitle">Match Title</h2>
+                  <p class="muted-text" id="scMatchMeta">Venue • Format • Toss</p>
+                </div>
+                <div class="sc-result-pill" id="scResultPill">In Progress</div>
+              </header>
+
+              <div class="sc-innings-banner">
+                <h3 id="scInningsTeam">Team A</h3>
+                <div class="sc-innings-total" id="scInningsTotal">0/0 (0.0 ov, RR: 0.00)</div>
+              </div>
+
+              <h4 class="sc-section-title">Batting</h4>
+              <div class="table-scroll">
+                <table class="pro-table">
+                  <thead>
+                    <tr>
+                      <th>Batter</th>
+                      <th>Dismissal</th>
+                      <th>R</th>
+                      <th>B</th>
+                      <th>4s</th>
+                      <th>6s</th>
+                      <th>SR</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scBattingBody"></tbody>
+                </table>
+              </div>
+
+              <div class="sc-extras-row" id="scExtrasRow">
+                <strong>Extras:</strong> 0 (b 0, lb 0, w 0, nb 0)
+              </div>
+
+              <h4 class="sc-section-title">Bowling</h4>
+              <div class="table-scroll">
+                <table class="pro-table">
+                  <thead>
+                    <tr>
+                      <th>Bowler</th>
+                      <th>O</th>
+                      <th>M</th>
+                      <th>R</th>
+                      <th>W</th>
+                      <th>ECON</th>
+                      <th>WD</th>
+                      <th>NB</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scBowlingBody"></tbody>
+                </table>
+              </div>
+
+              <div class="sc-two-col">
+                <div>
+                  <h4 class="sc-section-title">Fall of Wickets</h4>
+                  <ul class="sc-detail-list" id="scFowList"></ul>
+                </div>
+                <div>
+                  <h4 class="sc-section-title">Partnerships</h4>
+                  <ul class="sc-detail-list" id="scPartnershipsList"></ul>
+                </div>
+              </div>
+
+              <h4 class="sc-section-title">Ball-by-Ball Commentary</h4>
+              <div class="sc-commentary-list" id="scCommentaryList"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 3: CRICKET MOMENTS STUDIO -->
+        <section class="tab-panel" id="tab-studio" aria-label="Cricket Moments Studio">
+          <div class="studio-layout">
+            <!-- Canvas Preview Stage -->
+            <div class="glass-panel studio-stage">
+              <div class="studio-stage-header">
+                <div class="aspect-pills" id="aspectRatioPills">
+                  <button type="button" class="aspect-btn active" data-ratio="1:1">1:1 Square</button>
+                  <button type="button" class="aspect-btn" data-ratio="4:5">4:5 Portrait</button>
+                  <button type="button" class="aspect-btn" data-ratio="9:16">9:16 Story</button>
+                  <button type="button" class="aspect-btn" data-ratio="16:9">16:9 Wide</button>
+                </div>
+                <div class="stage-quick-actions">
+                  <button type="button" class="btn btn-xs btn-secondary" id="savePosterProjectBtn">Save Project</button>
+                  <button type="button" class="btn btn-xs btn-gold" id="syncMatchToPosterBtn">Sync Match</button>
+                </div>
+              </div>
+
+              <div class="canvas-viewport">
+                <canvas id="posterCanvas" width="1080" height="1080"></canvas>
+              </div>
+              <p class="canvas-hint">Tip: Drag directly on the canvas to reposition your photo or selected text layer.</p>
+
+              <div class="export-action-bar">
+                <button type="button" class="btn btn-primary" id="downloadPosterBtn">
+                  Download PNG
+                </button>
+                <button type="button" class="btn btn-gold" id="sharePosterBtn">
+                  Share Poster (WhatsApp / Apps)
+                </button>
+              </div>
+            </div>
+
+            <!-- Studio Controls Panel -->
+            <div class="glass-panel studio-controls">
+              <div class="studio-control-tabs">
+                <button type="button" class="sc-ctrl-tab active" data-panel="templates">Templates</button>
+                <button type="button" class="sc-ctrl-tab" data-panel="photo">Photo &amp; Cam</button>
+                <button type="button" class="sc-ctrl-tab" data-panel="text">Text &amp; Layers</button>
+                <button type="button" class="sc-ctrl-tab" data-panel="style">FX &amp; Logos</button>
+              </div>
+
+              <!-- Panel: Templates -->
+              <div class="studio-subpanel active" id="studio-panel-templates">
+                <label class="field-label">Broadcast Poster Template</label>
+                <div class="template-grid" id="templateGrid">
+                  <button type="button" class="template-card active" data-template="SIX">SIX</button>
+                  <button type="button" class="template-card" data-template="FOUR">FOUR</button>
+                  <button type="button" class="template-card" data-template="WICKET">WICKET</button>
+                  <button type="button" class="template-card" data-template="PLAYER OF THE MATCH">PLAYER OF THE MATCH</button>
+                  <button type="button" class="template-card" data-template="MATCH WINNER">MATCH WINNER</button>
+                  <button type="button" class="template-card" data-template="CENTURY">CENTURY (100*)</button>
+                  <button type="button" class="template-card" data-template="HALF CENTURY">HALF CENTURY (50*)</button>
+                  <button type="button" class="template-card" data-template="TEAM CELEBRATION">TEAM CELEBRATION</button>
+                  <button type="button" class="template-card" data-template="CUSTOM POSTER">CUSTOM POSTER</button>
+                </div>
+
+                <div class="form-stack">
+                  <div class="form-group">
+                    <label for="posterPlayerName">Player Name</label>
+                    <input type="text" id="posterPlayerName" class="input-field" value="ROHIT SHARMA" />
+                  </div>
+                  <div class="form-group">
+                    <label for="posterTeamName">Team Name</label>
+                    <input type="text" id="posterTeamName" class="input-field" value="ROYAL STRIKERS" />
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="posterScoreText">Score / Stat</label>
+                      <input type="text" id="posterScoreText" class="input-field" value="84* (42)" />
+                    </div>
+                    <div class="form-group">
+                      <label for="posterResultText">Match Result / Tag</label>
+                      <input type="text" id="posterResultText" class="input-field" value="WON BY 6 WICKETS" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="posterCustomSubtitle">Custom Caption</label>
+                    <input type="text" id="posterCustomSubtitle" class="input-field" value="UNSTOPPABLE MOMENT AT THE CREASE" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel: Photo & Camera -->
+              <div class="studio-subpanel" id="studio-panel-photo">
+                <div class="photo-source-btns">
+                  <label class="btn btn-primary file-btn">
+                    Upload Photo
+                    <input type="file" id="posterPhotoUpload" accept="image/*" hidden />
+                  </label>
+                  <button type="button" class="btn btn-gold" id="openCameraBtn">Capture Camera</button>
+                  <button type="button" class="btn btn-secondary" id="clearPhotoBtn">Remove Photo</button>
+                </div>
+
+                <div class="form-stack">
+                  <div class="form-group">
+                    <label for="photoZoomRange">Photo Zoom (<span id="photoZoomVal">100%</span>)</label>
+                    <input type="range" id="photoZoomRange" min="50" max="250" value="100" />
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="photoOffsetX">Pan Horizontal</label>
+                      <input type="range" id="photoOffsetX" min="-500" max="500" value="0" />
+                    </div>
+                    <div class="form-group">
+                      <label for="photoOffsetY">Pan Vertical</label>
+                      <input type="range" id="photoOffsetY" min="-500" max="500" value="0" />
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-ghost" id="resetPhotoTransformBtn">Reset Photo Crop &amp; Position</button>
+                </div>
+              </div>
+
+              <!-- Panel: Editable Text Layers -->
+              <div class="studio-subpanel" id="studio-panel-text">
+                <div class="card-header-row">
+                  <label class="field-label">Custom Text Layers</label>
+                  <button type="button" class="btn btn-xs btn-primary" id="addTextLayerBtn">+ Add Layer</button>
+                </div>
+                <div class="layer-list" id="textLayerList"></div>
+
+                <div id="activeLayerEditor" class="form-stack" hidden>
+                  <div class="form-group">
+                    <label for="layerTextInput">Layer Text</label>
+                    <input type="text" id="layerTextInput" class="input-field" />
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="layerColorInput">Text Color</label>
+                      <input type="color" id="layerColorInput" class="color-input" value="#ffffff" />
+                    </div>
+                    <div class="form-group">
+                      <label for="layerSizeInput">Font Size (<span id="layerSizeVal">48</span>px)</label>
+                      <input type="range" id="layerSizeInput" min="20" max="140" value="48" />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="layerAlignSelect">Alignment</label>
+                      <select id="layerAlignSelect" class="input-field">
+                        <option value="center">Center</option>
+                        <option value="left">Left</option>
+                        <option value="right">Right</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>&nbsp;</label>
+                      <button type="button" class="btn btn-danger-outline btn-sm" id="deleteTextLayerBtn">Delete Layer</button>
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="layerPosX">X Position (%)</label>
+                      <input type="range" id="layerPosX" min="5" max="95" value="50" />
+                    </div>
+                    <div class="form-group">
+                      <label for="layerPosY">Y Position (%)</label>
+                      <input type="range" id="layerPosY" min="5" max="95" value="50" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel: FX & Logos -->
+              <div class="studio-subpanel" id="studio-panel-style">
+                <div class="form-stack">
+                  <div class="form-group">
+                    <label class="btn btn-secondary file-btn">
+                      Upload Team Logo Badge
+                      <input type="file" id="posterLogoUpload" accept="image/*" hidden />
+                    </label>
+                  </div>
+                  <div class="form-group">
+                    <label for="overlayOpacityRange">Gradient Overlay Darkness (<span id="overlayOpacityVal">65%</span>)</label>
+                    <input type="range" id="overlayOpacityRange" min="0" max="95" value="65" />
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="accentColorInput">Accent Color</label>
+                      <input type="color" id="accentColorInput" class="color-input" value="#f59e0b" />
+                    </div>
+                    <div class="form-group">
+                      <label for="textShadowToggle">Text Drop Shadow</label>
+                      <select id="textShadowToggle" class="input-field">
+                        <option value="on">Enabled (Broadcast)</option>
+                        <option value="off">Off</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="decorationStyleSelect">Cricket Decoration</label>
+                    <select id="decorationStyleSelect" class="input-field">
+                      <option value="stumps_ball">Stumps &amp; Cricket Ball Emblem</option>
+                      <option value="trophy">Championship Trophy Crest</option>
+                      <option value="speed_lines">Boundary Speed Lines</option>
+                      <option value="none">Minimal (No Decoration)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: MATCH SETUP -->
+        <section class="tab-panel" id="tab-setup" aria-label="Match Setup">
+          <form id="matchSetupForm" class="glass-panel setup-card">
+            <div class="card-header-row">
+              <div>
+                <h2>New Cricket Match Setup</h2>
+                <p class="muted-text">Configure format, teams, logos, toss, playing XI, and opening players.</p>
+              </div>
+              <button type="button" class="btn btn-sm btn-secondary" id="autoFillSetupBtn">Quick Fill Demo XI</button>
+            </div>
+
+            <div class="setup-grid">
+              <div class="form-group">
+                <label for="setupMatchTitle">Match Title</label>
+                <input type="text" id="setupMatchTitle" class="input-field" placeholder="e.g. Premier Night Cup Final" required />
+              </div>
+              <div class="form-group">
+                <label for="setupVenue">Venue / Ground</label>
+                <input type="text" id="setupVenue" class="input-field" placeholder="e.g. Barabati Stadium, Cuttack" required />
+              </div>
+              <div class="form-group">
+                <label for="setupFormat">Match Format</label>
+                <select id="setupFormat" class="input-field">
+                  <option value="T10">T10 (10 Overs)</option>
+                  <option value="T20" selected>T20 (20 Overs)</option>
+                  <option value="ODI">ODI (50 Overs)</option>
+                  <option value="Test">Test Match (Unlimited / Custom Overs)</option>
+                  <option value="Custom">Custom Overs</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="setupOvers">Overs per Innings</label>
+                <input type="number" id="setupOvers" class="input-field" min="1" max="450" value="20" required />
+              </div>
+            </div>
+
+            <!-- Teams & Logos -->
+            <div class="teams-setup-grid">
+              <div class="team-box">
+                <h3>Team A</h3>
+                <div class="form-row-logo">
+                  <div class="logo-preview" id="teamALogoPreview">TA</div>
+                  <div class="form-group flex-1">
+                    <label for="setupTeamAName">Team A Name</label>
+                    <input type="text" id="setupTeamAName" class="input-field" value="Emerald Strikers" required />
+                  </div>
+                </div>
+                <label class="btn btn-xs btn-secondary file-btn">
+                  Upload Team A Logo
+                  <input type="file" id="setupTeamALogo" accept="image/*" hidden />
+                </label>
+                <div class="form-group mt-1">
+                  <label for="setupTeamAXI">Playing XI (One player per line, up to 11)</label>
+                  <textarea id="setupTeamAXI" class="input-field textarea-xi" rows="6"></textarea>
+                </div>
+              </div>
+
+              <div class="team-box">
+                <h3>Team B</h3>
+                <div class="form-row-logo">
+                  <div class="logo-preview" id="teamBLogoPreview">TB</div>
+                  <div class="form-group flex-1">
+                    <label for="setupTeamBName">Team B Name</label>
+                    <input type="text" id="setupTeamBName" class="input-field" value="Gold Royals" required />
+                  </div>
+                </div>
+                <label class="btn btn-xs btn-secondary file-btn">
+                  Upload Team B Logo
+                  <input type="file" id="setupTeamBLogo" accept="image/*" hidden />
+                </label>
+                <div class="form-group mt-1">
+                  <label for="setupTeamBXI">Playing XI (One player per line, up to 11)</label>
+                  <textarea id="setupTeamBXI" class="input-field textarea-xi" rows="6"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Toss & Openers -->
+            <div class="setup-grid mt-1">
+              <div class="form-group">
+                <label for="setupTossWinner">Toss Winner</label>
+                <select id="setupTossWinner" class="input-field">
+                  <option value="A">Team A</option>
+                  <option value="B">Team B</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="setupTossDecision">Toss Decision</label>
+                <select id="setupTossDecision" class="input-field">
+                  <option value="bat">Bat First</option>
+                  <option value="bowl">Bowl First</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="setupStriker">Opening Striker</label>
+                <select id="setupStriker" class="input-field"></select>
+              </div>
+              <div class="form-group">
+                <label for="setupNonStriker">Opening Non-Striker</label>
+                <select id="setupNonStriker" class="input-field"></select>
+              </div>
+              <div class="form-group">
+                <label for="setupOpeningBowler">Opening Bowler</label>
+                <select id="setupOpeningBowler" class="input-field"></select>
+              </div>
+            </div>
+
+            <div class="setup-submit-row">
+              <button type="submit" class="btn btn-primary btn-lg">Start Match &amp; Open Scorer</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB 5: HISTORY & BACKUP -->
+        <section class="tab-panel" id="tab-history" aria-label="Match History and Storage">
+          <div class="history-grid">
+            <article class="glass-panel">
+              <div class="card-header-row">
+                <div>
+                  <h2>Saved Matches</h2>
+                  <p class="muted-text">Reopen unfinished matches, view completed scorecards, rename, or export.</p>
+                </div>
+                <div class="backup-actions">
+                  <button type="button" class="btn btn-sm btn-secondary" id="exportAllBackupBtn">Backup JSON</button>
+                  <label class="btn btn-sm btn-gold file-btn">
+                    Restore JSON
+                    <input type="file" id="importBackupInput" accept="application/json,.json" hidden />
+                  </label>
+                </div>
+              </div>
+              <div id="matchHistoryList" class="history-list"></div>
+            </article>
+
+            <article class="glass-panel">
+              <div class="card-header-row">
+                <div>
+                  <h2>Saved Poster Projects</h2>
+                  <p class="muted-text">Reopen saved Cricket Moments Studio posters for further editing.</p>
+                </div>
+              </div>
+              <div id="posterHistoryList" class="poster-history-grid"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav glass-panel" aria-label="Mobile Navigation">
+      <button type="button" class="bottom-nav-btn active" data-tab="live">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <polygon points="10 8 16 12 10 16 10 8" />
+        </svg>
+        <span>Live</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="scorecard">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+        </svg>
+        <span>Scorecard</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="studio">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <polyline points="21 15 16 10 5 21" />
+        </svg>
+        <span>Studio</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="setup">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        <span>Setup</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" data-tab="history">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <ellipse cx="12" cy="5" rx="9" ry="3" />
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+        </svg>
+        <span>History</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODALS -->
+  <!-- Extras Modal -->
+  <div class="modal-backdrop" id="extrasModal" hidden>
+    <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="extrasModalTitle">
+      <div class="modal-header">
+        <h3 id="extrasModalTitle">Record Extra</h3>
+        <button type="button" class="btn-close" data-close-modal="extrasModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text" id="extrasModalDesc">Select additional runs scored on this delivery:</p>
+        <div id="noBallBatOption" class="form-group mb-1" hidden>
+          <label for="noBallRunSource">Runs Source on No-Ball</label>
+          <select id="noBallRunSource" class="input-field">
+            <option value="bat">Runs off the Bat</option>
+            <option value="bye">Byes / Leg-Byes</option>
+          </select>
+        </div>
+        <div class="modal-grid-btns" id="extrasRunsGrid">
+          <button type="button" class="score-btn" data-extra-run="0">+0</button>
+          <button type="button" class="score-btn" data-extra-run="1">+1</button>
+          <button type="button" class="score-btn" data-extra-run="2">+2</button>
+          <button type="button" class="score-btn" data-extra-run="3">+3</button>
+          <button type="button" class="score-btn run-four" data-extra-run="4">+4</button>
+          <button type="button" class="score-btn run-six" data-extra-run="6">+6</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wicket Modal -->
+  <div class="modal-backdrop" id="wicketModal" hidden>
+    <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="wicketModalTitle">
+      <div class="modal-header">
+        <h3 id="wicketModalTitle">Record Wicket / Dismissal</h3>
+        <button type="button" class="btn-close" data-close-modal="wicketModal">&times;</button>
+      </div>
+      <form id="wicketForm" class="modal-body form-stack">
+        <div class="form-group">
+          <label for="wicketType">Dismissal Type</label>
+          <select id="wicketType" class="input-field">
+            <option value="Bowled">Bowled</option>
+            <option value="Caught">Caught</option>
+            <option value="LBW">LBW</option>
+            <option value="Stumped">Stumped</option>
+            <option value="Hit Wicket">Hit Wicket</option>
+            <option value="Run Out">Run Out</option>
+            <option value="Retired Hurt">Retired Hurt (Not Out)</option>
+          </select>
+        </div>
+        <div class="form-group" id="wicketOutBatterGroup" hidden>
+          <label for="wicketOutBatter">Which Batter?</label>
+          <select id="wicketOutBatter" class="input-field"></select>
+        </div>
+        <div class="form-group" id="wicketFielderGroup" hidden>
+          <label for="wicketFielder">Fielder / Keeper Name</label>
+          <select id="wicketFielder" class="input-field"></select>
+        </div>
+        <div class="form-group" id="wicketRunsGroup" hidden>
+          <label for="wicketCompletedRuns">Runs Completed Before Run-Out</label>
+          <select id="wicketCompletedRuns" class="input-field">
+            <option value="0">0 Runs</option>
+            <option value="1">1 Run</option>
+            <option value="2">2 Runs</option>
+            <option value="3">3 Runs</option>
+          </select>
+        </div>
+        <div class="form-group" id="nextBatterGroup">
+          <label for="wicketNextBatter">Next Batter</label>
+          <select id="wicketNextBatter" class="input-field"></select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="wicketModal">Cancel</button>
+          <button type="submit" class="btn btn-danger">Confirm Dismissal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bowler Selection Modal -->
+  <div class="modal-backdrop" id="bowlerModal" hidden>
+    <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="bowlerModalTitle">
+      <div class="modal-header">
+        <h3 id="bowlerModalTitle">Select Next Bowler</h3>
+        <button type="button" class="btn-close" data-close-modal="bowlerModal">&times;</button>
+      </div>
+      <div class="modal-body form-stack">
+        <p class="muted-text" id="bowlerModalHint">Choose the bowler for the upcoming over.</p>
+        <div class="form-group">
+          <label for="nextBowlerSelect">Bowler</label>
+          <select id="nextBowlerSelect" class="input-field"></select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="confirmBowlerBtn">Set Bowler</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Camera Capture Modal -->
+  <div class="modal-backdrop" id="cameraModal" hidden>
+    <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+      <div class="modal-header">
+        <h3 id="cameraModalTitle">Camera Capture</h3>
+        <button type="button" class="btn-close" id="closeCameraBtn">&times;</button>
+      </div>
+      <div class="modal-body form-stack">
+        <div class="camera-preview-box">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="switchCameraBtn">Switch Camera</button>
+          <button type="button" class="btn btn-gold" id="capturePhotoBtn">Capture Moment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Prompt/Confirm Modal -->
+  <div class="modal-backdrop" id="dialogModal" hidden>
+    <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="dialogModalTitle">
+      <div class="modal-header">
+        <h3 id="dialogModalTitle">Confirm</h3>
+        <button type="button" class="btn-close" data-close-modal="dialogModal">&times;</button>
+      </div>
+      <div class="modal-body form-stack">
+        <p id="dialogModalMessage"></p>
+        <input type="text" id="dialogModalInput" class="input-field" hidden />
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="dialogModal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="dialogModalConfirmBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA Install Guide Modal -->
+  <div class="modal-backdrop" id="installModal" hidden>
+    <div class="modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+      <div class="modal-header">
+        <h3 id="installModalTitle">Install Cricket Moments Studio</h3>
+        <button type="button" class="btn-close" data-close-modal="installModal">&times;</button>
+      </div>
+      <div class="modal-body form-stack">
+        <p>Install this app on your phone or desktop for full-screen standalone mode and offline access to your saved matches and poster studio.</p>
+        <div id="nativeInstallPromptWrap" hidden>
+          <button type="button" class="btn btn-gold" id="triggerNativeInstallBtn">Install App Now</button>
+        </div>
+        <ol class="install-steps">
+          <li>Open this site in <strong>Google Chrome</strong> on Android (served over HTTPS, such as GitHub Pages).</li>
+          <li>Tap the <strong>⋮ Menu</strong> in the top-right corner of Chrome.</li>
+          <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+          <li>Launch <strong>Cricket Moments Studio</strong> from your home screen — saved matches and poster editing work offline.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
